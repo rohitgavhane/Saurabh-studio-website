@@ -1,0 +1,29 @@
+# In .gitignore
+node_modules
+.env
+
+# Media files
+*.mp4
+*.mov
+*.avi
+*.zip
+*.rar
+*.7z
+*.jpg
+*.png
+*.gif
+# Logs
+
+
+*.jpg
+*.jpeg
+*.png
+
+*.mov
+uploads
+public/images
+uploads/temp
+
+# Ignore uploaded files
+/Server/uploads/
+/Server/uploads/temp/
