@@ -7,7 +7,6 @@ const navLinks = [
   { href: '/', text: 'Photography' },
   { href: '/films', text: 'Films' },
   { href: '/editorial', text: 'Editorial' },
-
   { href: '/contact', text: 'Contact Us' },
   { href: '/faqs', text: 'FAQs' },
 ];
@@ -16,7 +15,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleInstagramClick = () => {
-    window.open('https://instagram.com/your_instagram_handle', '_blank');
+    window.open('https://www.instagram.com/saurabh.studio_/', '_blank');
   };
 
   return (
@@ -39,14 +38,21 @@ function Navbar() {
         {/* Right: Get In Touch Button and Instagram */}
         <div className="hidden md:flex items-center gap-4">
           <Link to="/contact">
-            <button className="bg-[#ffc374] text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-[#e6a843] transition-colors">
+            <button
+              className="px-6 py-2.5 text-white text-sm font-medium rounded-full shadow-md transition-all duration-300 hover:scale-105 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: '#B68D40',
+                borderColor: '#8B5E34',
+                fontFamily: 'dehinted-RazerF5-Regular',
+              }}
+            >
               Get In Touch
             </button>
           </Link>
 
           <button
             onClick={handleInstagramClick}
-            className="text-white hover:text-[#FFBC4C] transition-colors p-2"
+            className="text-[#B68D40] hover:text-[#e6a843] transition-colors p-2"
             aria-label="Visit our Instagram"
           >
             <Instagram size={20} />
@@ -59,9 +65,21 @@ function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
-          <span className={`block w-6 h-0.5 bg-white mb-1 transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
-          <span className={`block w-6 h-0.5 bg-white mb-1 transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
-          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
+          <span
+            className={`block w-6 h-0.5 bg-black mb-1 transition-all duration-300 ${
+              menuOpen ? 'rotate-45 translate-y-1.5' : ''
+            }`}
+          ></span>
+          <span
+            className={`block w-6 h-0.5 bg-black mb-1 transition-all duration-300 ${
+              menuOpen ? 'opacity-0' : ''
+            }`}
+          ></span>
+          <span
+            className={`block w-6 h-0.5 bg-black transition-all duration-300 ${
+              menuOpen ? '-rotate-45 -translate-y-1.5' : ''
+            }`}
+          ></span>
         </button>
       </div>
 
@@ -77,7 +95,7 @@ function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   style={{
                     animationDelay: `${index * 100}ms`,
-                    animation: 'fadeInUp 0.6s ease-out forwards'
+                    animation: 'fadeInUp 0.6s ease-out forwards',
                   }}
                 >
                   {link.text}
@@ -89,7 +107,14 @@ function Navbar() {
           {/* Mobile Buttons Container */}
           <div className="flex flex-col items-center gap-4">
             <Link to="/contact" onClick={() => setMenuOpen(false)}>
-              <button className="bg-[#B68D40] text-black px-6 py-2.5 rounded-full text-base font-medium hover:bg-[#e6a843] transition-colors transform hover:scale-105 duration-300">
+              <button
+                className="px-6 py-2.5 text-white text-base font-medium rounded-full shadow-md transition-all duration-300 hover:scale-105 hover:-translate-y-0.5"
+                style={{
+                  backgroundColor: '#B68D40',
+                  borderColor: '#8B5E34',
+                  fontFamily: 'dehinted-RazerF5-Regular',
+                }}
+              >
                 Get In Touch
               </button>
             </Link>

@@ -43,101 +43,126 @@ function FAQs() {
 
   return (
     <section 
-      className="px-6 py-20 min-h-screen font-roboto tracking-wider "
+      className="px-6 py-20 min-h-screen"
       style={{ backgroundColor: '#F0E9E0' }}
     >
-      <div className="max-w-6xl mx-auto mt-15">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-20 mt-10">
           <h1 
-            className="text-4xl md:text-5xl font-bold mb-6"
-            style={{ color: '#b49e64' }}
+            className="text-4xl md:text-6xl font-bold mb-6 tracking-[0.15em] leading-tight"
+            style={{ 
+              color: '#B68D40',
+              fontFamily: 'Casftego'
+            }}
           >
-            We're here to answer all your questions
+            FREQUENTLY ASKED
           </h1>
-          <p 
-            className="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-8 text-black"
+          <h2 
+            className="text-3xl md:text-5xl font-bold mb-12 tracking-[0.2em]"
+            style={{ 
+              color: '#8B5E34',
+              fontFamily: 'Casftego'
+            }}
           >
-            We try to answer all your questions here. If you have any further questions about IVORY FILMS you can always contact us at{' '}
-            <a 
-              href="mailto:hello@ivoryfilms.in"
-              className="underline hover:no-underline transition-all duration-300 font-medium"
-              style={{ color: '#b49e64' }}
-            >
-              hello@ivoryfilms.in
-            </a>
-            . We will respond to your inquiry as soon as possible.
+            QUESTIONS
+          </h2>
+          
+          <div className="flex items-center justify-center mb-12">
+            <div className="w-20 h-0.5" style={{ backgroundColor: '#B68D40' }}></div>
+            <div className="w-2 h-2 rounded-full mx-4" style={{ backgroundColor: '#B68D40' }}></div>
+            <div className="w-20 h-0.5" style={{ backgroundColor: '#B68D40' }}></div>
+          </div>
+          
+          <p 
+            className="text-lg md:text-xl leading-relaxed max-w-4xl mx-auto mb-12 tracking-wide"
+            style={{ 
+              color: '#3E3E3E',
+              fontFamily: 'dehinted-RazerF5-Regular'
+            }}
+          >
+            We understand that choosing the right team to capture your most precious moments is an important decision. 
+            Here are the answers to our most commonly asked questions. For any additional inquiries, we're always here to help.
           </p>
 
-          {/* Contact Cards */}
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <div 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border"
+          {/* Contact Information */}
+          <div className="flex flex-wrap justify-center gap-4 mb-16">
+            <a 
+              href="mailto:hello@ivoryfilms.in"
+              className="flex items-center gap-3 px-6 py-3 border-2 transition-all duration-300 hover:shadow-lg group hover:scale-105"
               style={{ 
-                backgroundColor: 'rgba(180, 158, 100, 0.1)',
-                borderColor: '#b49e64',
-                color: '#b49e64'
+                backgroundColor: 'transparent',
+                borderColor: '#B68D40',
+                color: '#B68D40',
+                fontFamily: 'dehinted-RazerF5-Regular'
               }}
             >
               <Mail className="w-4 h-4" />
-              <span className="text-sm font-medium">hello@ivoryfilms.in</span>
-            </div>
+              <span className="text-sm tracking-wider group-hover:tracking-widest transition-all duration-300">
+                hello@ivoryfilms.in
+              </span>
+            </a>
             
-            <div 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border"
+            <a 
+              href="tel:+919876543210"
+              className="flex items-center gap-3 px-6 py-3 border-2 transition-all duration-300 hover:shadow-lg group hover:scale-105"
               style={{ 
-                backgroundColor: 'rgba(180, 158, 100, 0.1)',
-                borderColor: '#b49e64',
-                color: '#b49e64'
+                backgroundColor: 'transparent',
+                borderColor: '#B68D40',
+                color: '#B68D40',
+                fontFamily: 'dehinted-RazerF5-Regular'
               }}
             >
               <Phone className="w-4 h-4" />
-              <span className="text-sm font-medium">+91 98765 43210</span>
-            </div>
+              <span className="text-sm tracking-wider group-hover:tracking-widest transition-all duration-300">
+                +91 98765 43210
+              </span>
+            </a>
             
             <div 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border"
+              className="flex items-center gap-3 px-6 py-3 border-2"
               style={{ 
-                backgroundColor: 'rgba(180, 158, 100, 0.1)',
-                borderColor: '#b49e64',
-                color: '#b49e64'
+                backgroundColor: 'transparent',
+                borderColor: '#8B5E34',
+                color: '#8B5E34',
+                fontFamily: 'dehinted-RazerF5-Regular'
               }}
             >
               <MapPin className="w-4 h-4" />
-              <span className="text-sm font-medium">Mumbai, India</span>
+              <span className="text-sm tracking-wider">Mumbai, India</span>
             </div>
           </div>
         </div>
 
-        {/* FAQ Items */}
-        <div className="space-y-4">
+        {/* FAQ Items - New Design Without White Boxes */}
+        <div className="space-y-8 max-w-4xl mx-auto">
           {faqData.map((item, index) => (
             <div 
               key={item.id}
-              className="rounded-xl shadow-sm border transition-all duration-300 hover:shadow-md tracking-wider"
-              style={{ 
-                backgroundColor: 'white',
-                borderColor: activeItem === item.id ? '#b49e64' : '#E5D5C3'
-              }}
+              className="group transition-all duration-500"
             >
               {/* Question */}
               <button
                 onClick={() => toggleItem(item.id)}
-                className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-opacity-50 transition-all duration-300 rounded-xl"
+                className="w-full text-left flex items-start justify-between py-6 border-b-2 transition-all duration-300 group-hover:border-opacity-100"
                 style={{ 
-                  backgroundColor: activeItem === item.id ? 'rgba(180, 158, 100, 0.05)' : 'transparent'
+                  borderColor: activeItem === item.id ? '#B68D40' : 'rgba(139, 94, 52, 0.3)',
+                  borderBottomWidth: activeItem === item.id ? '3px' : '2px'
                 }}
               >
                 <h3 
-                  className="text-lg md:text-xl font-semibold pr-4 leading-tight text-black"
+                  className="text-xl md:text-2xl font-medium pr-6 leading-tight tracking-wide flex-grow transition-all duration-300"
+                  style={{ 
+                    color: activeItem === item.id ? '#B68D40' : '#3E3E3E',
+                    fontFamily: 'dehinted-RazerF5-Regular'
+                  }}
                 >
-                  {item.question}
+                  {String(index + 1).padStart(2, '0')}. {item.question}
                 </h3>
                 <div 
-                  className="flex-shrink-0 p-2 rounded-full transition-all duration-300"
+                  className="flex-shrink-0 p-2 transition-all duration-300 group-hover:scale-110"
                   style={{ 
-                    backgroundColor: activeItem === item.id ? '#b49e64' : 'rgba(180, 158, 100, 0.1)',
-                    color: activeItem === item.id ? 'white' : '#b49e64'
+                    color: activeItem === item.id ? '#B68D40' : '#8B5E34'
                   }}
                 >
                   {activeItem === item.id ? (
@@ -150,21 +175,19 @@ function FAQs() {
 
               {/* Answer */}
               <div 
-                className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                className={`overflow-hidden transition-all duration-600 ease-in-out ${
                   activeItem === item.id 
-                    ? 'max-h-96 opacity-100' 
-                    : 'max-h-0 opacity-0'
+                    ? 'max-h-screen opacity-100 mt-6' 
+                    : 'max-h-0 opacity-0 mt-0'
                 }`}
               >
-                <div 
-                  className="px-6 pb-6 pt-2"
-                  style={{ 
-                    backgroundColor: 'rgba(180, 158, 100, 0.02)',
-                    borderTop: `1px solid rgba(180, 158, 100, 0.1)`
-                  }}
-                >
+                <div className="pb-6">
                   <p 
-                    className="text-base md:text-lg leading-relaxed text-black"
+                    className="text-base md:text-lg leading-relaxed tracking-wide pl-8"
+                    style={{ 
+                      color: '#5A4E3C',
+                      fontFamily: 'dehinted-RazerF5-Regular'
+                    }}
                   >
                     {item.answer}
                   </p>
@@ -174,12 +197,22 @@ function FAQs() {
           ))}
         </div>
 
-        {/* Bottom Line */}
-        <div className="mt-16">
-          <div 
-            className="w-full h-0.5 mx-auto"
-            style={{ backgroundColor: '#b49e64' }}
-          ></div>
+        {/* Bottom Decorative Element */}
+        <div className="mt-24 text-center">
+          <div className="flex items-center justify-center space-x-4 mb-8">
+            <div className="w-16 h-px" style={{ backgroundColor: '#B68D40' }}></div>
+            <div className="w-3 h-3 rounded-full border-2" style={{ borderColor: '#B68D40', backgroundColor: 'transparent' }}></div>
+            <div className="w-16 h-px" style={{ backgroundColor: '#B68D40' }}></div>
+          </div>
+          <p 
+            className="text-sm tracking-[0.3em] uppercase"
+            style={{ 
+              color: '#8B5E34',
+              fontFamily: 'dehinted-RazerF5-Regular'
+            }}
+          >
+            Capturing Stories • Creating Memories
+          </p>
         </div>
       </div>
     </section>
