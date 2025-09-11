@@ -4,6 +4,7 @@
 @import "swiper/css/effect-fade";
 @import "swiper/css/pagination";
 
+
 @custom-variant dark (&:is(.dark *));
 .swiper-pagination-bullets {
     bottom: 30px !important;
